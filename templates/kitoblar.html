@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kutubxona | kitoblar</title>
+    <br>
+
+</head>
+<body>
+    <br>
+    <form>
+    <input type="text" placeholder="Kitobni nom bo'yicha izlash..." name="search">
+        <button>Qidirish</button>
+    </form>
+    <h1>Hamm kitoblar</h1>
+    <hr>
+
+    {% for kitob in kitob%}
+    <p>
+        {{kitob.name}}
+        {{forloop.counter}}.
+        <a href="/kitob/{{kitob.id}}">{{kitob.name}}</a>
+
+    </p>
+    {% endfor%}
+
+<hr>
+<h1>Yangi kitob qoshish</h1>
+
+
+<form method="post">
+    {% csrf_token %}
+    <label>Nomi: </label>
+    <input type="text" placeholder="Ktob nomini kiriting:" name="nom" required>
+    <br>
+    <br>
+    <label>Janr: </label>
+    <input type="text" placeholder="Kitob janrini kiriting:" name="janr" required>
+    <br>
+    <br>
+    <label>Sahifa soni: </label>
+    <input type="text" placeholder="Kitob sahifasini sonini kiriting:" name="sahifa" required>
+    <br>
+    <br>
+    <label>Muallif: </label>
+    <select name="muallif">
+        {% for muallif in muallifs %}
+            <option value="{{muallif.id}}">{{muallif.name}}</option>
+        {% endfor %}
+    </select>
+    <br>
+    <br>
+    <button type="submit">Qo'shish</button>
+</form>
+
+</body>
+</html>

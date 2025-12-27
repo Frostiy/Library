@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kutubxona | Mualliflar</title>
+</head>
+<body>
+    <h1>Mualliflar royxati</h1>
+    <a href="/">Bosh sahifa</a>
+    <br>
+    <br>
+    <form>
+        <input type="text" name="search" placeholder="Ism boyicha qidirish...">
+        <button>Qidirish</button>
+    </form>
+    <hr>
+    {% for muallif in muallifs %}
+        <p>
+            {{muallif.name}}
+            {{forloop.counter}}.
+            <a href="/muallif/{{muallif.id}}">{{muallif.name}}</a>
+        </p>
+    {% endfor %}
+    <hr>
+    <h2>Yangi muallif qo'shish</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Qo‘shish</button>
+</form>
+
+</body>
+</html>

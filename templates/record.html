@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kutubxona | record</title>
+</head>
+<a href="/">Bosh sahifa</a>
+<br>
+<br>
+<form>
+    <input type="text" name="search" placeholder="Shu joyga yozing....">
+    <button>Qidirish</button>
+</form>
+<body>
+    <h1>Recordlar royxati</h1>
+    <hr>
+    {% for record in record %}
+        <p>
+            {{record.book}}
+           {{forloop.counter}}.
+            <a href="/records/{{record.id}}">{{record.student}}</a>
+
+        </p>
+    {% endfor %}
+
+<hr>
+<h2>Yangi record qo'shish</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button>Qo'shish</button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kutubxona | Talabalar</title>
+</head>
+<body>
+  <h1>Hamma talabalar</h1>
+  <hr>
+
+  {% for talaba in talabalar %}
+    <p>
+        {{talaba.group}}
+        {{forloop.counter}}.
+        <a href="/talaba/{{talaba.id}}">{{talaba.name}}</a>
+    </p>
+  {% endfor %}
+</body>
+</html>

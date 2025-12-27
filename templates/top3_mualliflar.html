@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kutubxona | Top 3 mualliflar</title>
+</head>
+<body>
+  <h1>3 eng kop kitob yozgan mualliflar</h1>
+  {% for muallif in mualliflar %}
+    <p>{{muallif.name}} - {{muallif.books_quantity}} ta kitob</p>
+    {% endfor %}
+</body>
+</html>

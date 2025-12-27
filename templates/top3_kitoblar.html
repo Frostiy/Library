@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kutubxona | top 3 kitoblar</title>
+</head>
+<body>
+    <h1>3 eng katta sahifali kitoblar</h1>
+    {% for kitob in kitoblar %}
+     <p>{{kitob.name}} - {{kitob.page}} bet</p>
+    {% endfor%}
+</body>
+</html>
